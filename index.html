@@ -1007,6 +1007,13 @@
             utterance.rate = 0.8;
             speechSynthesis.speak(utterance);
         }
+
+        function speakChinese(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.8;
+            speechSynthesis.speak(utterance);
+        }
         
         function showDetail(item) {
             const detail = document.getElementById('wordDetail');
@@ -1016,7 +1023,9 @@
                     <p><strong>韓文例句：</strong>${ex} 
                         <button class="audio-btn" onclick="speakKorean('${ex}')">🔊</button>
                     </p>
-                    <p><strong>中文翻譯：</strong>${item.examples_zh[idx]}</p>
+                    <p><strong>中文翻譯：</strong>${item.examples_zh[idx]}
+                        <button class="audio-btn" onclick="speakChinese('${item.examples_zh[idx]}')">🔊</button>
+                    </p>
                 </div>
             `).join('');
             
@@ -1027,7 +1036,9 @@
                 
                 <div class="detail-info">
                     <p><strong>詞性：</strong>${item.pos}</p>
-                    <p><strong>中文意思：</strong>${item.meaning_zh}</p>
+                    <p><strong>中文意思：</strong>${item.meaning_zh}
+                        <button class="audio-btn" onclick="speakChinese('${item.meaning_zh}')">🔊</button>
+                    </p>
                     <p><strong>韓文解釋：</strong>${item.meaning_kr}</p>
                     ${item.note ? `<p><strong>備註：</strong>${item.note}</p>` : ''}
                 </div>
